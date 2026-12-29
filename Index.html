@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORBITAL COMMAND</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#020914;color:#8bdcff;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{padding:25px 10px;border-bottom:1px solid #12618c}
+h1{letter-spacing:8px;text-shadow:0 0 18px #00aaff}
+#clock{font-size:48px;margin:25px 0 5px;color:#e0f8ff}
+#date{color:#4e9fc4}
+.orbit{
+ width:210px;height:210px;border:2px solid #087ebc;
+ border-radius:50%;margin:35px auto;
+ display:grid;place-items:center;
+ box-shadow:0 0 25px #007bba,inset 0 0 25px #007bba;
+ animation:spin 12s linear infinite;
+}
+.core{
+ width:115px;height:115px;border:2px solid #40caff;
+ border-radius:50%;display:grid;place-items:center;
+ box-shadow:0 0 25px #009dff;
+ animation:spin 6s linear infinite reverse;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
+.panel{
+ border:1px solid #12618c;border-radius:12px;
+ padding:20px 8px;background:#06182a;
+ box-shadow:0 0 12px #003b61;
+}
+.panel b{display:block;margin-bottom:10px;color:#d3f5ff}
+button{
+ background:#07304a;color:#9ce5ff;
+ border:1px solid #168ac0;border-radius:8px;
+ padding:13px;width:100%;font-size:15px;
+}
+footer{padding:25px;color:#397c9b;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+<h1>ORBITAL</h1>
+<div>PERSONAL COMMAND SYSTEM</div>
+</header>
+
+<div id="clock">00:00:00</div>
+<div id="date"></div>
+
+<div class="orbit">
+<div class="core">SYSTEM<br>ONLINE</div>
+</div>
+
+<div class="grid">
+<div class="panel"><b>BATTERY</b><span id="battery">Checking...</span></div>
+<div class="panel"><b>STATUS</b>ALL SYSTEMS READY</div>
+<div class="panel"><b>WEATHER</b><button onclick="window.open('https://weather.com','_blank')">OPEN WEATHER</button></div>
+<div class="panel"><b>MUSIC</b><button onclick="window.open('https://music.youtube.com','_blank')">OPEN MUSIC</button></div>
+<div class="panel"><b>SEARCH</b><button onclick="window.open('https://google.com','_blank')">SEARCH WEB</button></div>
+<div class="panel"><b>GITHUB</b><button onclick="window.open('https://github.com','_blank')">OPEN GITHUB</button></div>
+</div>
+
+<footer>ORBITAL v1.0 | COMMAND INTERFACE</footer>
+
+<script>
+function update(){
+ const d=new Date();
+ document.getElementById('clock').textContent=
+ d.toLocaleTimeString();
+ document.getElementById('date').textContent=
+ d.toDateString();
+}
+update();
+setInterval(update,1000);
+
+if(navigator.getBattery){
+ navigator.getBattery().then(b=>{
+ function show(){
+ document.getElementById('battery').textContent=
+ Math.round(b.level*100)+'%'+(b.charging?' ⚡':'');
+ }
+ show();
+ b.addEventListener('levelchange',show);
+ b.addEventListener('chargingchange',show);
+ }).catch(()=>{
+ document.getElementById('battery').textContent='Unavailable';
+ });
+}else{
+ document.getElementById('battery').textContent='Unavailable';
+}
+</script>
+</body>
+</html>
